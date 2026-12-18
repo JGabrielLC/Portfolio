@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Gabriel Lereboullet, mechanical engineer at Dassault Systèmes working in CATIA R&D. Portfolio of automotive, Formula 1, and humanoid robotics design projects.">
+  <title>Gabriel Lereboullet — Mechanical Engineer</title>
+  <style>
+    :root {
+      color-scheme:light; --bg:#f5f5f2; --surface:#fff; --surface-2:#edf1ef;
+      --text:#173337; --muted:#53686b; --quiet:#7b8b8d; --line:rgba(20,54,57,.15);
+      --accent:#d94e56; --accent-ink:#fff; --warm:#d97948;
+      --header:rgba(12,48,52,.96); --shadow:rgba(15,48,52,.10);
+    }
+    [data-theme="dark"] {
+      color-scheme:dark; --bg:#101819; --surface:#172223; --surface-2:#1d2b2c;
+      --text:#eff5f3; --muted:#a9bab7; --quiet:#819390; --line:rgba(219,238,233,.15);
+      --accent:#f0646b; --accent-ink:#fff; --warm:#ffb478;
+      --header:rgba(12,25,27,.95); --shadow:rgba(0,0,0,.28);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--text);
+      background:radial-gradient(ellipse at 82% 10%,rgba(34,107,111,.06),transparent 34rem),
+        radial-gradient(ellipse at 8% 52%,rgba(217,78,86,.035),transparent 28rem),var(--bg);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.55; transition:background-color .25s ease,color .25s ease;
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    ::selection { color:var(--accent-ink); background:var(--accent); }
+    .skip-link {
+      position:fixed; z-index:99; top:10px; left:10px; padding:10px 14px; border-radius:8px;
+      color:var(--accent-ink); background:var(--accent); transform:translateY(-160%);
+    }
+    .skip-link:focus { transform:translateY(0); }
+    .shell { width:min(1120px,calc(100% - 48px)); margin-inline:auto; }
+    .site-header { position:sticky; z-index:20; top:0; border-bottom:1px solid var(--line); background:var(--header); backdrop-filter:blur(18px); }
+    .header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:inline-flex; align-items:center; gap:11px; }
+    .brand-mark {
+      display:grid; width:38px; height:38px; place-items:center; border:1px solid var(--line);
+      border-radius:12px; color:var(--accent); font-size:15px; font-weight:800; letter-spacing:-.08em;
+    }
+    .brand-copy { display:grid; line-height:1.15; }
+    .brand-copy strong { font-size:14px; letter-spacing:.01em; }
+    .brand-copy span { margin-top:5px; color:var(--muted); font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+    .nav { display:flex; align-items:center; gap:clamp(16px,3vw,34px); }
+    .nav a { color:var(--muted); font-size:13px; }
+    .nav a:hover,.nav a:focus-visible { color:var(--text); }
+    .nav .github-link { color:var(--text); }
+    .theme-toggle {
+      display:inline-flex; align-items:center; gap:8px; padding:9px 12px;
+      border:1px solid var(--line); border-radius:999px; color:var(--text);
+      background:transparent; cursor:pointer; font-size:12px; transition:.2s ease;
+    }
+    .theme-toggle:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .theme-icon { color:var(--warm); font-size:14px; }
+
+    main { overflow:clip; }
+    .hero {
+      min-height:570px; display:grid; grid-template-columns:minmax(220px,.58fr) minmax(0,1.42fr);
+      align-items:center; gap:clamp(32px,6vw,82px); padding-block:76px 86px;
+    }
+    .eyebrow {
+      display:flex; align-items:center; gap:10px; margin:0 0 20px; color:var(--muted);
+      font-size:10px; font-weight:700; letter-spacing:.19em; text-transform:uppercase;
+    }
+    .signal { width:7px; height:7px; border-radius:99px; background:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent); }
+    h1,h2,h3,h4,p { margin-top:0; }
+    h1 { max-width:700px; margin-bottom:22px; font-size:clamp(44px,6.8vw,78px); font-weight:600; letter-spacing:-.075em; line-height:.99; }
+    h1 em { color:var(--accent); font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+    .hero-copy>p:not(.eyebrow) { max-width:650px; color:var(--muted); font-size:17px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:30px; }
+    .button {
+      display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px;
+      padding:0 18px; border:1px solid var(--line); border-radius:8px; font-size:13px; font-weight:650;
+      transition:transform .2s ease,border-color .2s ease;
+    }
+    .button:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .button-primary { border-color:var(--accent); color:var(--accent-ink); background:var(--accent); }
+    .button-quiet { color:var(--text); }
+    .button-arrow { font-size:16px; }
+    .hero-meta { display:flex; align-items:center; gap:20px; margin-top:54px; color:var(--quiet); font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+    .hero-meta strong { margin-right:7px; color:var(--text); font-size:16px; letter-spacing:-.04em; }
+    .meta-rule { width:1px; height:22px; background:var(--line); }
+    .portrait-placeholder {
+      position:relative; display:grid; width:min(100%,274px); aspect-ratio:1; place-items:center; justify-self:center;
+      padding:14px; border:1px solid rgba(242,250,247,.35); border-radius:50%;
+      background:radial-gradient(circle at 34% 26%,rgba(126,185,179,.26),transparent 42%),linear-gradient(145deg,#1b5154,#0d3034 70%);
+      box-shadow:0 24px 70px rgba(0,0,0,.24);
+    }
+    .portrait-placeholder::before,.portrait-placeholder::after { position:absolute; content:""; border:1px solid rgba(242,250,247,.22); border-radius:50%; }
+    .portrait-placeholder::before { inset:12px; }
+    .portrait-placeholder::after { inset:-10px; opacity:.5; }
+    .portrait-monogram { display:grid; width:100%; height:100%; place-items:center; border:1px solid rgba(242,250,247,.16); border-radius:50%; color:#f6fbf9; font:clamp(76px,10vw,112px)/1 Georgia,"Times New Roman",serif; letter-spacing:-.1em; padding-right:.1em; }
+    .hero-role { margin:0 0 15px; color:#ff8589; font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+
+    .visual-panel {
+      position:relative; min-height:440px; overflow:hidden; border:1px solid var(--line); border-radius:18px;
+      background:linear-gradient(rgba(185,244,209,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(185,244,209,.045) 1px,transparent 1px),
+        linear-gradient(145deg,var(--surface-2),var(--surface));
+      background-size:34px 34px,34px 34px,auto; box-shadow:0 28px 80px var(--shadow);
+    }
+    .visual-panel::before,.visual-panel::after { position:absolute; z-index:0; content:""; border:1px solid var(--line); border-radius:50%; left:50%; transform:translateX(-50%); }
+    .visual-panel::before { width:350px; height:350px; top:42px; }
+    .visual-panel::after { width:450px; height:450px; top:-8px; opacity:.48; }
+    .visual-top,.visual-bottom { position:absolute; z-index:4; left:22px; right:22px; display:flex; justify-content:space-between; }
+    .visual-top { top:20px; color:var(--muted); font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
+    .visual-bottom { bottom:18px; align-items:center; color:var(--muted); font-size:11px; }
+    .visual-bottom strong { color:var(--text); font-size:12px; font-weight:600; }
+    .visual-card {
+      position:absolute; z-index:1; display:block; overflow:hidden; border:1px solid rgba(239,244,239,.34);
+      border-radius:11px; background:#101515; box-shadow:0 20px 48px rgba(0,0,0,.38);
+    }
+    .visual-card::after { position:absolute; inset:30% 0 0; content:""; background:linear-gradient(transparent,rgba(5,10,10,.82)); }
+    .visual-card img { display:block; width:100%; height:100%; object-fit:cover; }
+    .visual-card-door { top:76px; left:24px; width:78%; height:auto; aspect-ratio:2.56/1; transform:rotate(-5deg); }
+    .visual-card-f1 { right:23px; bottom:58px; width:72%; height:auto; aspect-ratio:2.07/1; transform:rotate(4deg); }
+    .visual-card-label {
+      position:absolute; z-index:1; right:12px; bottom:11px; left:12px; display:flex;
+      justify-content:space-between; gap:9px; color:white; font-size:9px; font-weight:650;
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+    .visual-card-label span:last-child { color:rgba(255,255,255,.7); font-size:8px; }
+
+    .section { padding-block:44px 96px; scroll-margin-top:90px; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:26px; }
+    .section-heading .eyebrow { margin-bottom:10px; }
+    .section-heading h2 { margin-bottom:0; font-size:clamp(30px,4vw,45px); font-weight:560; letter-spacing:-.06em; line-height:1.05; }
+    .section-index { color:var(--quiet); font:12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); align-items:start; gap:18px; }
+    .project-card {
+      display:block; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface);
+      box-shadow:0 22px 70px var(--shadow); scroll-margin-top:100px;
+    }
+    .project-card[open] { grid-column:1/-1; }
+    .project-card summary { list-style:none; cursor:pointer; }
+    .project-card summary::-webkit-details-marker { display:none; }
+    .project-summary { transition:background .2s ease; }
+    .project-summary:hover { background:var(--surface-2); }
+    .project-card-link { color:inherit; }
+    .project-card-link .project-image img { transition:transform .35s ease; }
+    .project-card-link:hover .project-image img { transform:scale(1.035); }
+    .project-image { position:relative; overflow:hidden; aspect-ratio:16/9; background:var(--surface-2); }
+    .project-image-wide { aspect-ratio:2.56/1; }
+    .project-image-f1 { aspect-ratio:2.07/1; }
+    .project-image::after { position:absolute; inset:55% 0 0; content:""; background:linear-gradient(transparent,rgba(5,10,10,.24)); }
+    .project-image img { display:block; width:100%; height:100%; object-fit:cover; }
+
+    .project-number {
+      position:absolute; z-index:1; top:16px; left:16px; display:grid; width:42px; height:42px;
+      place-items:center; border:1px solid rgba(239,244,239,.35); border-radius:50%; color:white;
+      background:rgba(12,17,18,.66); backdrop-filter:blur(8px); font:11px ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    .project-info { padding:20px 22px 22px; }
+    .project-category { display:block; margin-bottom:6px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .project-info h3 { margin:0; font-size:clamp(23px,3vw,30px); font-weight:560; letter-spacing:-.05em; }
+    .project-info>p { min-height:42px; margin:7px 0 0; color:var(--muted); font-size:13px; }
+    .summary-action {
+      display:flex; align-items:center; justify-content:space-between; gap:13px; margin-top:19px;
+      padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:11px;
+    }
+    .summary-action span:last-child {
+      display:grid; width:32px; height:32px; place-items:center; border:1px solid var(--line);
+      border-radius:50%; color:var(--text); font-size:16px; transition:transform .2s ease,background .2s ease;
+    }
+    .project-card[aria-expanded="true"] .summary-action span:last-child { transform:rotate(90deg); color:var(--accent-ink); background:var(--accent); }
+    .project-expanded { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(24px,5vw,64px); padding:8px clamp(18px,4vw,42px) 40px; }
+    .project-intro { max-width:500px; color:var(--muted); font-size:15px; }
+    .project-expanded h4 { margin:24px 0 10px; font-size:12px; letter-spacing:.02em; }
+    .project-callout { margin-block:22px; padding:15px 16px; border-left:2px solid var(--warm); background:var(--surface-2); }
+    .project-callout strong,.project-callout span { display:block; }
+    .project-callout strong { margin-bottom:4px; font-size:11px; }
+    .project-callout span { color:var(--muted); font-size:12px; }
+    .component-list { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:18px 0 23px; }
+    .component { min-height:68px; padding:12px; border:1px solid var(--line); border-radius:8px; background:color-mix(in srgb,var(--surface) 55%,transparent); }
+    .component span { display:block; color:var(--quiet); font-size:8px; letter-spacing:.14em; text-transform:uppercase; }
+    .component strong { display:block; margin-top:5px; font-size:12px; font-weight:570; }
+    .work-list { display:grid; gap:10px; margin:0; padding-left:18px; color:var(--muted); font-size:13px; }
+    .work-list li::marker { color:var(--accent); }
+    .tools-label { margin:25px 0 9px; color:var(--quiet); font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+    .tool-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tool-tag { padding:7px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:10px; }
+    .project-media { display:grid; align-content:start; gap:16px; }
+    .f1-video-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .fitment-figure,.project-artwork { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .fitment-visual { position:relative; }
+    .fitment-visual img { display:block; width:100%; height:auto; background:#fff; }
+    .project-artwork img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .arm-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .arm-figure { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .arm-figure img { display:block; width:100%; height:350px; object-fit:contain; background:#fff; }
+    .arm-figure figcaption { min-height:62px; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:10px 12px; color:var(--muted); background:var(--surface); font-size:10px; }
+    .arm-figure figcaption strong { color:var(--text); font-size:11px; }
+    .prediction-steps { display:grid; gap:8px; margin:15px 0 18px; padding:0; list-style:none; counter-reset:step; }
+    .prediction-steps li { display:grid; grid-template-columns:30px 1fr; gap:11px; padding:12px; border:1px solid var(--line); border-radius:8px; counter-increment:step; }
+    .prediction-steps li::before { content:counter(step,decimal-leading-zero); color:var(--accent); font:11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .prediction-steps strong { display:block; margin-bottom:3px; color:var(--text); font-size:11px; }
+    .prediction-steps span { color:var(--muted); font-size:12px; }
+    .fitment-figure figcaption,.project-artwork figcaption {
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 15px;
+      color:var(--muted); font-size:11px;
+    }
+    .fitment-figure figcaption strong,.project-artwork figcaption strong { color:var(--text); font-size:12px; }
+    .video-frame { padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+    .video-bar { display:flex; justify-content:space-between; gap:10px; margin:2px 2px 11px; color:var(--muted); font-size:9px; letter-spacing:.11em; text-transform:uppercase; }
+    .video-bar span:first-child { color:var(--accent); }
+    video { display:block; width:100%; aspect-ratio:16/9; border-radius:7px; background:#070a0a; object-fit:contain; }
+    .video-caption { margin:11px 2px 1px; color:var(--quiet); font-size:10px; }
+    .source-note { padding:14px 15px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+    .source-note strong { display:block; margin-bottom:4px; color:var(--quiet); font-size:9px; letter-spacing:.14em; text-transform:uppercase; }
+    .source-note p { margin:0; color:var(--muted); font-size:12px; }
+    .source-note a { color:var(--accent); text-underline-offset:3px; }
+    .source-note a:hover { text-decoration:underline; }
+    .after-project { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 4px 0; }
+    .after-project p { margin:0; color:var(--muted); font-size:12px; }
+    .text-button { padding:8px 0; color:var(--accent); font-size:12px; font-weight:650; }
+    .text-button:hover { text-decoration:underline; text-underline-offset:4px; }
+
+    /* Portfolio refresh: deep teal framing, editorial project cards, and a light canvas. */
+    .site-header { border-bottom-color:rgba(255,255,255,.13); background:#10383c; color:#f7fbfa; }
+    [data-theme="dark"] .site-header { background:#0b2022; }
+    .brand-mark { border-color:rgba(255,255,255,.28); color:#fff; border-radius:50%; }
+    .brand-copy span,.nav a { color:rgba(244,250,248,.72); }
+    .nav a:hover,.nav a:focus-visible,.nav .github-link { color:#fff; }
+    .nav .github-link { padding:10px 16px; border-radius:5px; background:#d94e56; font-weight:700; }
+    .nav .github-link:hover { background:#c83e49; }
+    .theme-toggle { border-color:rgba(255,255,255,.25); color:#fff; }
+    .theme-toggle:hover { border-color:#fff; }
+    .theme-icon { color:#ffb478; }
+    .hero { position:relative; isolation:isolate; color:#f5fbf9; }
+    .hero::before { position:absolute; z-index:-1; content:""; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); background:radial-gradient(ellipse at 82% 42%,rgba(52,119,124,.34),transparent 33rem),linear-gradient(120deg,#0d3034,#12454a 58%,#10363b); }
+    [data-theme="dark"] .hero::before { background:radial-gradient(ellipse at 82% 42%,rgba(52,119,124,.25),transparent 33rem),linear-gradient(120deg,#101d1f,#102e31 58%,#102326); }
+    .hero .eyebrow,.hero-copy>p:not(.eyebrow) { color:rgba(241,249,247,.76); }
+    .hero .hero-role { margin:0 0 15px; color:#ff8589; font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .hero h1 em { color:#ff7b7f; }
+    .hero .signal { background:#ed5a61; box-shadow:0 0 0 5px rgba(237,90,97,.18); }
+    .button-primary { border-color:#e6535b; background:#e6535b; color:#fff; }
+    .button-primary:hover { border-color:#ff7b7f; background:#d84650; }
+    .button-quiet { border-color:rgba(255,255,255,.32); color:#fff; }
+    .button-quiet:hover { border-color:#fff; }
+    .hero-meta { color:rgba(241,249,247,.63); }
+    .hero-meta strong { color:#fff; }
+    .visual-panel { border-color:rgba(255,255,255,.2); background-color:#14383b; box-shadow:0 28px 75px rgba(0,0,0,.22); }
+    .visual-panel::before,.visual-panel::after { border-color:rgba(231,247,243,.17); }
+    .visual-top,.visual-bottom { color:rgba(241,249,247,.7); }
+    .visual-bottom strong { color:#fff; }
+    .section { padding-top:54px; }
+    .section-heading { align-items:center; padding-bottom:17px; border-bottom:1px solid var(--line); }
+    .section-heading .eyebrow,.about-kicker { letter-spacing:.2em; }
+    .section-heading h2 { font-size:clamp(32px,4vw,46px); }
+    .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .project-card { border-radius:8px; box-shadow:0 12px 36px var(--shadow); }
+    #projectF1 { grid-column:1/-1; grid-row:1; }
+    #projectF1.project-summary { display:grid; min-height:310px; grid-template-columns:minmax(0,1.28fr) minmax(300px,.72fr); }
+    #projectF1 .project-image { height:100%; min-height:310px; aspect-ratio:auto; }
+    #projectF1 .project-info { display:flex; flex-direction:column; justify-content:center; padding:clamp(24px,4vw,48px); background:#123b40; color:#f5fbf9; }
+    #projectF1 .project-category { color:#f17a7f; }
+    #projectF1 .project-info>p { min-height:0; color:rgba(241,249,247,.75); }
+    #projectF1 .summary-action { border-color:rgba(255,255,255,.2); color:rgba(241,249,247,.78); }
+    #projectF1 .summary-action span:last-child { border-color:rgba(255,255,255,.3); color:#fff; }
+    #projectF1[aria-expanded="true"] .summary-action span:last-child { color:#fff; background:#d94e56; }
+    #projectDoor .project-image { aspect-ratio:1.55/1; }
+    .project-image { aspect-ratio:1.55/1; }
+    .project-info { min-height:186px; padding:19px 21px 20px; }
+    .project-info h3 { font-size:clamp(22px,2.4vw,29px); }
+    .project-info>p { min-height:42px; }
+    .project-card:not(:first-child) .project-info { display:flex; flex-direction:column; }
+    .project-card:not(:first-child) .summary-action { margin-top:auto; }
+    .project-card[open] { border-radius:8px; }
+    .project-card[open] .project-expanded { padding-top:24px; }
+    .certifications-section,.about-section { border-color:var(--line); }
+    .certification-card { border-radius:8px; box-shadow:0 12px 34px var(--shadow); }
+    .certification-card a { background:#fff; }
+    .certification-card figcaption { min-height:77px; }
+    .site-footer { background:#10383c; border-color:rgba(255,255,255,.12); }
+    .site-footer .footer-inner p,.site-footer .footer-link { color:rgba(244,250,248,.77); }
+    .site-footer .footer-link:hover { color:#ff7b7f; }
+    @media (max-width:850px) {
+      .hero { min-height:auto; grid-template-columns:minmax(180px,.48fr) minmax(0,1.52fr); padding-block:64px 72px; }
+      .portrait-placeholder { width:min(100%,230px); }
+      #projectF1.project-summary { grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr); }
+    }
+    @media (max-width:620px) {
+      .nav .github-link { display:none; }
+      .hero { grid-template-columns:1fr; gap:30px; padding-block:52px 56px; }
+      .portrait-placeholder { width:min(58vw,190px); }
+      .project-grid { grid-template-columns:1fr; }
+      #projectF1 { grid-column:auto; grid-row:auto; }
+      #projectF1.project-summary { display:flex; min-height:0; flex-direction:column; }
+      #projectF1 .project-image { height:auto; min-height:0; aspect-ratio:2.07/1; }
+      #projectF1 .project-info { min-height:0; padding:19px 17px 20px; }
+      .project-image { aspect-ratio:16/9; }
+      #projectDoor .project-image { aspect-ratio:16/9; }
+      .section-heading { align-items:start; }
+    }
+
+    .certifications-section { border-top:1px solid var(--line); }
+    .certification-intro { max-width:620px; margin:-8px 0 24px; color:var(--muted); font-size:14px; }
+    .certification-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .certification-card { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:0 16px 42px var(--shadow); }
+    .certification-card a { display:grid; min-height:230px; place-items:center; padding:15px; overflow:hidden; background:var(--surface-2); }
+    .certification-card img { display:block; width:min(100%,200px); aspect-ratio:1/1; object-fit:contain; background:transparent; }
+
+    .certification-card figcaption { display:grid; gap:4px; padding:14px 15px 16px; }
+    .certification-card figcaption strong { color:var(--text); font-size:13px; }
+    .certification-card figcaption span { color:var(--quiet); font-size:10px; }
+    .about-section { display:grid; grid-template-columns:.8fr 1.2fr; gap:30px; padding-block:44px 96px; border-top:1px solid var(--line); scroll-margin-top:90px; }
+    .about-kicker { color:var(--muted); font-size:10px; letter-spacing:.17em; text-transform:uppercase; }
+    .about-copy h2 { max-width:620px; margin-bottom:18px; font-size:clamp(31px,4.5vw,52px); font-weight:550; letter-spacing:-.065em; line-height:1.04; }
+    .about-copy>p { max-width:650px; color:var(--muted); font-size:15px; }
+    .about-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:29px; }
+    .fact { min-height:90px; padding:13px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+    .fact span { display:block; color:var(--quiet); font-size:8px; letter-spacing:.13em; text-transform:uppercase; }
+    .fact strong { display:block; margin-top:10px; font-size:12px; font-weight:570; }
+    .site-footer { border-top:1px solid var(--line); }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:92px; }
+    .footer-inner p { margin:0; color:var(--muted); font-size:11px; }
+    .footer-link { color:var(--text); font-size:12px; }
+    .footer-link:hover { color:var(--accent); }
+    :focus-visible { outline:2px solid var(--warm); outline-offset:4px; }
+    @media (max-width:850px) {
+      .hero { min-height:auto; grid-template-columns:minmax(180px,.48fr) minmax(0,1.52fr); padding-block:64px 72px; }
+      .hero-copy { max-width:720px; } .visual-panel { min-height:390px; }
+      .project-expanded { grid-template-columns:1fr; } .project-media { max-width:800px; }
+      .about-section { grid-template-columns:1fr; } .certification-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:620px) {
+      .shell { width:min(100% - 32px,1120px); } .header-inner { min-height:68px; gap:10px; }
+      .brand-copy span,.nav .github-link { display:none; } .nav { gap:13px; } .nav a { font-size:11px; }
+      .theme-toggle { padding:8px 9px; font-size:0; } .theme-icon { font-size:15px; }
+      .hero { grid-template-columns:1fr; padding-block:52px 56px; } h1 { font-size:clamp(42px,13vw,64px); }
+      .hero-copy>p:not(.eyebrow) { font-size:15px; } .hero-meta { gap:12px; margin-top:36px; font-size:8px; }
+      .visual-panel { min-height:320px; } .visual-card-door { top:57px; height:auto; aspect-ratio:2.56/1; }
+      .visual-card-f1 { bottom:47px; height:auto; aspect-ratio:2.07/1; }
+      .visual-top { top:15px; left:16px; right:16px; font-size:8px; }
+      .visual-bottom { bottom:13px; left:16px; right:16px; font-size:9px; }
+      .visual-bottom strong { font-size:10px; } .section { padding-bottom:70px; }
+      .section-heading { align-items:start; } .section-index { padding-top:7px; }
+      .project-grid { grid-template-columns:1fr; } .project-info { padding:17px 16px 18px; } .f1-video-grid { grid-template-columns:1fr; } .certification-grid { grid-template-columns:1fr; }
+      .project-info>p { min-height:0; } .project-expanded { padding-inline:14px; }
+      .component-list { gap:7px; } .component { padding:10px; } .video-bar { flex-wrap:wrap; font-size:7px; } .arm-figure img { height:270px; } .arm-gallery { gap:8px; }
+      .fitment-figure figcaption,.project-artwork figcaption { align-items:start; flex-direction:column; gap:3px; }
+      .after-project { align-items:start; flex-direction:column; } .about-facts { grid-template-columns:1fr; }
+      .fact { min-height:70px; } .footer-inner { align-items:start; flex-direction:column; justify-content:center; padding-block:20px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+    }
+  
+    .project-card { width:100%; padding:0; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+    .project-card-link:focus-visible { outline-offset:6px; }
+    .project-dialog { position:fixed; inset:0; width:100vw; max-width:100vw; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; margin:0; padding:0; overflow-y:auto; overscroll-behavior:contain; border:0; color:var(--text); background:var(--bg); }
+    .project-dialog::backdrop { background:rgba(4,13,14,.86); backdrop-filter:blur(8px); }
+    .project-dialog[open] { display:block; }
+    body.project-dialog-open { overflow:hidden; }
+    .project-dialog-toolbar { position:sticky; z-index:10; top:0; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; padding:10px max(24px,calc((100vw - 1260px)/2)); border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--surface) 88%,transparent); backdrop-filter:blur(18px); }
+    .dialog-back,.dialog-close { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:999px; color:var(--text); background:var(--surface); cursor:pointer; }
+    .dialog-back { min-height:40px; padding:0 15px; font-size:12px; }
+    .dialog-close { width:42px; height:42px; font-size:24px; line-height:1; }
+    .dialog-back:hover,.dialog-close:hover { border-color:var(--accent); color:var(--accent); }
+    .project-dialog-hero { padding:clamp(34px,5vw,62px) 0 34px; color:#f5fbf9; background:radial-gradient(ellipse at 82% 32%,rgba(52,119,124,.3),transparent 34rem),linear-gradient(120deg,#0d3034,#12454a 58%,#10363b); }
+    [data-theme="dark"] .project-dialog-hero { background:radial-gradient(ellipse at 82% 32%,rgba(52,119,124,.22),transparent 34rem),linear-gradient(120deg,#101d1f,#102e31 58%,#102326); }
+    .project-dialog-main { width:min(1260px,calc(100% - 48px)); margin-inline:auto; }
+    .project-dialog-hero-grid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; gap:clamp(28px,5vw,68px); }
+    .project-dialog-heading .eyebrow { margin-bottom:13px; color:#ff8589; }
+    .project-dialog-heading h2 { max-width:680px; margin:0 0 17px; color:#fff; font-size:clamp(36px,5.5vw,66px); font-weight:600; letter-spacing:-.07em; line-height:1; }
+    .project-dialog-summary { max-width:570px; margin:0; color:rgba(241,249,247,.77); font-size:16px; }
+    .project-dialog .project-demo { margin:0; border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.07); }
+    .project-dialog .project-demo .video-bar { color:rgba(241,249,247,.68); }
+    .project-dialog .project-demo .video-bar span:first-child { color:#ff8589; }
+    .project-dialog .project-demo .video-caption { color:rgba(241,249,247,.58); }
+    .project-dialog-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+    .project-dialog-tags span { padding:7px 11px; border:1px solid rgba(241,249,247,.24); border-radius:999px; color:rgba(241,249,247,.77); font-size:10px; }
+    .project-dialog-body { width:min(1260px,calc(100% - 48px)); margin-inline:auto; padding-block:38px 70px; }
+    .project-dialog .section-heading { margin-bottom:25px; }
+    .project-dialog .project-expanded { padding:0; }
+    .dialog-return { display:flex; justify-content:center; padding-top:34px; }
+    .dialog-return .button { border:0; cursor:pointer; }
+    @media (max-width:850px) { .project-dialog-hero-grid { grid-template-columns:1fr; } .project-dialog-heading { max-width:760px; } .project-dialog .project-demo { max-width:900px; } }
+    @media (max-width:620px) { .project-dialog-toolbar { min-height:58px; padding-inline:16px; } .project-dialog-main,.project-dialog-body { width:calc(100% - 32px); } .project-dialog-heading h2 { font-size:clamp(34px,10vw,52px); } .project-dialog-summary { font-size:14px; } .project-dialog-body { padding-block:30px 52px; } .dialog-back { min-height:38px; padding-inline:12px; } }
+
+    .project-groups { display:grid; gap:64px; }
+    .project-group-heading { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:end; gap:28px; margin-bottom:18px; padding-top:18px; border-top:1px solid var(--line); }
+    .project-group-heading .eyebrow { margin:0 0 8px; }
+    .project-group-heading h3 { margin:0; font-size:clamp(23px,3vw,34px); font-weight:560; letter-spacing:-.05em; }
+    .project-group-heading>p { max-width:650px; margin:0; color:var(--muted); font-size:13px; }
+    @media (max-width:620px) { .project-group-heading { grid-template-columns:1fr; gap:10px; } .project-groups { gap:44px; } }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Gabriel Lereboullet portfolio home">
+        <span class="brand-mark">G.</span>
+        <span class="brand-copy"><strong>Gabriel</strong><span>Mechanical Engineer</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#cv">CV</a><a href="#certifications">Certifications</a>
+        <a class="github-link" href="https://github.com/JGabrielLC/Portfolio" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Dark mode</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="top">
+      <div class="portrait-placeholder" aria-hidden="true"><span class="portrait-monogram">GL</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Professional profile</p>
+        <h1>Gabriel <em>Lereboullet</em></h1>
+        <p class="hero-role">Mechanical Engineer · CATIA R&amp;D · Dassault Systèmes</p>
+        <p>I’m a mechanical engineer at Dassault Systèmes, working in CATIA R&amp;D, after studying mechanical engineering at ESIEE Paris. I focus on 3D mechanical design and robust, modular assemblies in CATIA 3DEXPERIENCE. My projects span automotive, Formula 1, and humanoid robotics, combining Generative Assembly, component integration, and 3D tolerancing.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore selected work <span class="button-arrow" aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="https://fr.linkedin.com/in/gabriel-lereboullet" target="_blank" rel="noreferrer">LinkedIn profile ↗</a>
+        </div>
+        <div class="hero-meta" aria-label="Professional focus">
+          <span><strong>CATIA</strong> 3DEXPERIENCE</span><span class="meta-rule" aria-hidden="true"></span><span>Automotive · Formula 1 · Robotics</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Portfolio / 03 selected projects</p><h2 id="projects-title">Selected work.</h2></div>
+        <span class="section-index">01 — 03</span>
+      </div>
+
+      <div class="project-groups">
+        <div class="project-group">
+          <div class="project-group-heading">
+            <div><p class="eyebrow">Dassault Systèmes · Formula 1 demonstrator</p><h3>Front corner assembly</h3></div>
+            <p>Generative Assembly of the front wheel corner, supported by additional work on upright tolerancing and a modular front wing designed for robustness.</p>
+          </div>
+          <div class="project-grid">
+            <button class="project-card project-summary project-card-link" id="projectF1" type="button" data-open-project="projectF1Dialog" aria-haspopup="dialog" aria-controls="projectF1Dialog" aria-expanded="false" aria-label="Open full-screen case study: F1 Front Corner Assembly">
+            <div class="project-image project-image-f1">
+              <img src="./assets/F1.webp" alt="Purple Formula 1 demonstrator with a modular front wing and front wheel corner." loading="lazy" decoding="async">
+              <span class="project-number">01</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Formula 1 · Generative Assembly · Modular Design</span>
+              <h3>F1 Front Corner Assembly</h3>
+              <p>Generative Assembly of the front wheel corner, with upright tolerancing and modular front-wing work.</p>
+              <span class="summary-action">Open full project <span aria-hidden="true">↘</span></span>
+            </div>
+          </button>
+          </div>
+        </div>
+
+        <div class="project-group">
+          <div class="project-group-heading">
+            <div><p class="eyebrow">Mechanical design · Generative &amp; modular assemblies</p><h3>Design across systems</h3></div>
+            <p>Two explorations of adaptable mechanical systems: a generative vehicle door designed to fit multiple structures, and modular mechanical interfaces for a humanoid robot.</p>
+          </div>
+          <div class="project-grid">
+            <button class="project-card project-summary project-card-link" id="projectDoor" type="button" data-open-project="projectDoorDialog" aria-haspopup="dialog" aria-controls="projectDoorDialog" aria-expanded="false" aria-label="Open full-screen case study: Generative Door">
+            <div class="project-image project-image-wide">
+              <img src="./assets/Generative-door-fitment.webp" alt="" loading="lazy" decoding="async">
+    
+              <span class="project-number">02</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Automotive CAD · Generative design</span>
+              <h3>Generative Door</h3>
+              <p>Door assembly and associated components for multiple vehicle structures.</p>
+              <span class="summary-action">Open full project <span aria-hidden="true">↘</span></span>
+            </div>
+          </button>
+            <button class="project-card project-summary project-card-link" id="projectOrion" type="button" data-open-project="projectOrionDialog" aria-haspopup="dialog" aria-controls="projectOrionDialog" aria-expanded="false" aria-label="Open full-screen case study: ORION Humanoid Robot">
+            <div class="project-image">
+              <img src="./assets/Orion-humanoid-robot.webp" alt="" loading="lazy" decoding="async">
+              <span class="project-number">03</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Robotics · Modular mechanical design</span>
+              <h3>ORION Humanoid Robot</h3>
+              <p>Mechanical design contribution to a modular humanoid robotic arm.</p>
+              <span class="summary-action">Open full project <span aria-hidden="true">↘</span></span>
+            </div>
+          </button>
+          </div>
+        </div>
+      </div>
+      <div class="after-project">
+        <p>Open any project to explore its full-screen case study, visuals, and videos.</p>
+        <a class="text-button" href="#certifications">Continue to certifications ↓</a>
+      </div>
+    </section>
+
+    <section class="shell section certifications-section" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Credentials / 03</p><h2 id="certifications-title">Certifications.</h2></div>
+        <span class="section-index">CATIA Associate</span>
+      </div>
+      <p class="certification-intro">Three Dassault Systèmes CATIA Associate certifications in mechanical design, shape design, and 3D tolerancing.</p>
+      <div class="certification-grid" aria-label="Dassault Systèmes CATIA certifications">
+        <figure class="certification-card">
+          <a href="./assets/certified-catia-3d-tolerancing-and-annotation-desig.png" target="_blank" rel="noreferrer" aria-label="Open the full CATIA 3D Tolerancing and Annotation Designer certification">
+            <img src="./assets/certified-catia-3d-tolerancing-and-annotation-desig.png" alt="Dassault Systèmes CATIA Associate certification: 3D Tolerancing and Annotation Designer" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>3D Tolerancing and Annotation Designer</strong><span>CATIA Associate · Dassault Systèmes</span></figcaption>
+        </figure>
+        <figure class="certification-card">
+          <a href="./assets/certified-catia-mechanical-shape-designer-associate.png" target="_blank" rel="noreferrer" aria-label="Open the full CATIA Mechanical and Shape Designer certification">
+            <img src="./assets/certified-catia-mechanical-shape-designer-associate.png" alt="Dassault Systèmes CATIA Associate certification: Mechanical and Shape Designer" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Mechanical &amp; Shape Designer</strong><span>CATIA Associate · Dassault Systèmes</span></figcaption>
+        </figure>
+        <figure class="certification-card">
+          <a href="./assets/certified-catia-mechanical-designer-associate.png" target="_blank" rel="noreferrer" aria-label="Open the full CATIA Mechanical Designer certification">
+            <img src="./assets/certified-catia-mechanical-designer-associate.png" alt="Dassault Systèmes CATIA Associate certification: Mechanical Designer" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Mechanical Designer</strong><span>CATIA Associate · Dassault Systèmes</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="shell about-section" id="cv">
+      <div class="about-kicker">CV / Expertise</div>
+      <div class="about-copy">
+        <h2>Engineering with an assembly-first mindset.</h2>
+        <p>My work connects component design, assembly structure, and functional interfaces. I aim to make each model clear, adaptable, and ready to support integration and tolerancing.</p>
+        <div class="about-facts">
+          <div class="fact"><span>Fields</span><strong>Automotive · Formula 1 · Robotics</strong></div>
+          <div class="fact"><span>Methods</span><strong>Generative Assembly · Modular Design · 3D Tolerancing</strong></div>
+          <div class="fact"><span>Languages</span><strong>French · Spanish · English</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <p>Gabriel · Mechanical design portfolio</p>
+      <a class="footer-link" href="https://github.com/JGabrielLC" target="_blank" rel="noreferrer">Visit my GitHub profile ↗</a>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="projectF1Dialog" aria-labelledby="projectF1DialogTitle" aria-describedby="projectF1DialogSummary">
+  <div class="project-dialog-toolbar">
+    <button class="dialog-back" type="button" data-close-project>← Back to portfolio</button>
+    <button class="dialog-close" type="button" data-close-project aria-label="Close F1 Front Corner Assembly project">×</button>
+  </div>
+  <section class="project-dialog-hero">
+    <div class="project-dialog-main">
+      <div class="project-dialog-hero-grid">
+        <div class="project-dialog-heading">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Formula 1 · Generative Assembly · Modular Design</p>
+          <h2 id="projectF1DialogTitle">F1 Front Corner Assembly</h2>
+          <p class="project-dialog-summary" id="projectF1DialogSummary">Generative Assembly of the front wheel corner, with upright tolerancing and modular front-wing work.</p>
+        </div>
+        <div class="video-frame project-demo" id="f1-generative-assembly">
+                  <div class="video-bar"><span>Front corner · Generative Assembly</span><span>00:41 · CATIA</span></div>
+                  <video poster="./assets/F1-front-corner-poster.webp" aria-label="Generative Assembly walkthrough of the Formula 1 front corner" data-lead-video muted playsinline controls data-autoplay preload="metadata">
+                    <source src="./assets/F1-front-corner-generative-assembly.mp4" type="video/mp4">Your browser does not support HTML video.
+                  </video>
+                  <p class="video-caption">Exploded view and component structure of the front corner assembly.</p>
+                </div>
+      </div>
+      <div class="project-dialog-tags"><span class="project-tag">Generative Assembly</span><span class="project-tag">Front upright tolerancing</span><span class="project-tag">Modular front wing</span></div>
+    </div>
+  </section>
+  <section class="project-dialog-body">
+    <div class="section-heading"><div><p class="eyebrow">Case study</p><h2>Project breakdown.</h2></div><span class="section-index">Selected work</span></div>
+    <div class="project-expanded">
+            <div>
+              <p class="project-intro">This work formed part of the Formula 1 demonstrator presented for the GEN 7 COE showcase. The FIA labels the front wheel region and its associated parts the front corner. My main focus was structuring and assembling this area in CATIA Generative Assembly.</p>
+              <div class="project-callout"><strong>Primary focus</strong><span>Generative Assembly of the front corner, centered on the front wheel assembly and its related mechanical components.</span></div>
+              <h4>Additional contributions</h4>
+              <ul class="work-list">
+                <li>Applied 3D tolerancing and annotation to the front upright.</li>
+                <li>Contributed to a modular front-wing assembly to improve robustness and support component-level changes.</li>
+              </ul>
+              <div class="project-callout"><strong>Collaborative demonstrator</strong><span>The wider GEN 7 COE project brought together more than 25 contributors across modeling, design, animation, and rendering. This case study highlights my mechanical design contribution.</span></div>
+              <p class="tools-label">Methods &amp; software</p>
+              <div class="tool-tags">
+                <span class="tool-tag">CATIA 3DEXPERIENCE</span><span class="tool-tag">Generative Assembly</span>
+                <span class="tool-tag">3D Tolerancing &amp; Annotation</span><span class="tool-tag">Modular design</span>
+              </div>
+            </div>
+            <div class="project-media">
+              <div class="f1-video-grid" aria-label="Formula 1 project videos">
+                
+                <div class="video-frame" id="f1-upright-tolerancing">
+                  <div class="video-bar"><span>Front upright · Tolerancing</span><span>00:23 · CATIA</span></div>
+                  <video poster="./assets/F1-front-upright-poster.webp" aria-label="3D tolerancing and annotation on the Formula 1 front upright" muted playsinline controls data-autoplay preload="none">
+                    <source src="./assets/F1-front-upright-tolerancing.mp4" type="video/mp4">Your browser does not support HTML video.
+                  </video>
+                  <p class="video-caption">Tolerance definition and annotation on the upright.</p>
+                </div>
+                <div class="video-frame" id="f1-modular-front-wing">
+                  <div class="video-bar"><span>Modular front wing</span><span>00:12 · Assembly Design</span></div>
+                  <video poster="./assets/F1-modular-wing-poster.webp" aria-label="Modular Formula 1 front wing assembly" muted playsinline controls data-autoplay preload="none">
+                    <source src="./assets/F1-modular-front-wing.mp4" type="video/mp4">Your browser does not support HTML video.
+                  </video>
+                  <p class="video-caption">Front-wing modules and their movement within the assembly.</p>
+                </div>
+                <div class="video-frame" id="f1-coe-showcase">
+                  <div class="video-bar"><span>GEN 7 COE showcase</span><span>00:21 · F1 demonstrator</span></div>
+                  <video poster="./assets/F1-COE-showcase-poster.webp" aria-label="Rendered Formula 1 demonstrator at the GEN 7 COE showcase" muted playsinline controls data-autoplay preload="none">
+                    <source src="./assets/F1-COE-showcase.mp4" type="video/mp4">Your browser does not support HTML video.
+                  </video>
+                  <p class="video-caption">Rendered view of the Formula 1 demonstrator in the COE setting.</p>
+                </div>
+              </div>
+              <div class="source-note">
+                <strong>Project context</strong>
+                <p>Formula 1 · GEN 7 COE demonstrator.</p>
+                <p>Terminology: <a href="https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Car%20Display%20Procedure.pdf#page=21" target="_blank" rel="noreferrer">FIA front-corner reference ↗</a></p>
+              </div>
+            </div>
+          </div>
+    <div class="dialog-return"><button class="button button-primary" type="button" data-close-project>Back to all projects ↑</button></div>
+  </section>
+</dialog>
+
+  <dialog class="project-dialog" id="projectDoorDialog" aria-labelledby="projectDoorDialogTitle" aria-describedby="projectDoorDialogSummary">
+  <div class="project-dialog-toolbar">
+    <button class="dialog-back" type="button" data-close-project>← Back to portfolio</button>
+    <button class="dialog-close" type="button" data-close-project aria-label="Close Generative Door project">×</button>
+  </div>
+  <section class="project-dialog-hero">
+    <div class="project-dialog-main">
+      <div class="project-dialog-hero-grid">
+        <div class="project-dialog-heading">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Automotive CAD · Generative design</p>
+          <h2 id="projectDoorDialogTitle">Generative Door</h2>
+          <p class="project-dialog-summary" id="projectDoorDialogSummary">Door assembly and associated components for multiple vehicle structures.</p>
+        </div>
+        <div class="video-frame project-demo" id="demo">
+                <div class="video-bar"><span>Project demo</span><span>00:22 · CAD walkthrough</span></div>
+                <video aria-label="Generative Door project demonstration video" data-lead-video muted playsinline controls data-autoplay preload="metadata">
+                  <source src="./assets/Video-generative-door.mp4" type="video/mp4">Your browser does not support HTML video.
+                </video>
+                <p class="video-caption">A short walkthrough of the door assembly, component structure, and vehicle integration view.</p>
+              </div>
+      </div>
+      <div class="project-dialog-tags"><span class="project-tag">CATIA 3DEXPERIENCE</span><span class="project-tag">E-Car and X-Van fitment</span></div>
+    </div>
+  </section>
+  <section class="project-dialog-body">
+    <div class="section-heading"><div><p class="eyebrow">Case study</p><h2>Project breakdown.</h2></div><span class="section-index">Selected work</span></div>
+    <div class="project-expanded">
+            <div>
+              <p class="project-intro">Generative Door explores the design and integration of an automotive door assembly and its related parts. The project shows the door fitted against E-Car and X-Van reference structures.</p>
+              <div class="project-callout"><strong>Project scope</strong><span>The work focuses on the door and its associated components. The surrounding body-in-white is shown only as integration context; the complete vehicle body is outside the project scope.</span></div>
+              <h4>Component groups</h4>
+              <div class="component-list" aria-label="Door component groups">
+                <div class="component"><span>Window system</span><strong>Guides &amp; frame</strong></div>
+                <div class="component"><span>Door structure</span><strong>Reinforcement parts</strong></div>
+                <div class="component"><span>Closure system</span><strong>Lock reinforcement</strong></div>
+                <div class="component"><span>Integration</span><strong>E-Car &amp; X-Van</strong></div>
+              </div>
+              <p class="tools-label">Software</p>
+              <div class="tool-tags"><span class="tool-tag">CATIA 3DEXPERIENCE</span><span class="tool-tag">Generative Shape Design Plus</span></div>
+            </div>
+            <div class="project-media">
+              
+              <figure class="fitment-figure">
+                <div class="fitment-visual">
+                  <img src="./assets/Generative-door-fitment.webp" alt="The automotive door highlighted on two vehicle reference structures to show how the assembly fits different platforms." loading="lazy" decoding="async">
+        
+                </div>
+                <figcaption><strong>Fitment across vehicle structures</strong><span>E-Car and X-Van references · Body-in-white shown as context only</span></figcaption>
+              </figure>
+            </div>
+          </div>
+    <div class="dialog-return"><button class="button button-primary" type="button" data-close-project>Back to all projects ↑</button></div>
+  </section>
+</dialog>
+
+  <dialog class="project-dialog" id="projectOrionDialog" aria-labelledby="projectOrionDialogTitle" aria-describedby="projectOrionDialogSummary">
+  <div class="project-dialog-toolbar">
+    <button class="dialog-back" type="button" data-close-project>← Back to portfolio</button>
+    <button class="dialog-close" type="button" data-close-project aria-label="Close ORION Humanoid Robot project">×</button>
+  </div>
+  <section class="project-dialog-hero">
+    <div class="project-dialog-main">
+      <div class="project-dialog-hero-grid">
+        <div class="project-dialog-heading">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Robotics · Modular mechanical design</p>
+          <h2 id="projectOrionDialogTitle">ORION Humanoid Robot</h2>
+          <p class="project-dialog-summary" id="projectOrionDialogSummary">Mechanical design contribution to a modular humanoid robotic arm.</p>
+        </div>
+        <div class="video-frame project-demo" id="mi-prediction-demo">
+                <div class="video-bar"><span>Forearm interface study</span><span>02:59 · 1080p</span></div>
+                <video poster="./assets/ORION-forearm-assembly.png" aria-label="Mechanical Interface Prediction study on the humanoid forearm assembly" data-lead-video muted playsinline controls data-autoplay preload="metadata">
+                  <source src="./assets/Forearm-MI-prediction-V7.mp4" type="video/mp4">Your browser does not support HTML video.
+                </video>
+                <p class="video-caption">A screen recording of the mechanical interface prediction workflow applied to the forearm assembly.</p>
+              </div>
+      </div>
+      <div class="project-dialog-tags"><span class="project-tag">Mechanical Interface Prediction</span><span class="project-tag">Robotics</span><span class="project-tag">Modular mechanical design</span></div>
+    </div>
+  </section>
+  <section class="project-dialog-body">
+    <div class="section-heading"><div><p class="eyebrow">Case study</p><h2>Project breakdown.</h2></div><span class="section-index">Selected work</span></div>
+    <div class="project-expanded">
+            <div>
+              <p class="project-intro">During a six-month end-of-studies internship at Dassault Systèmes, I joined the CATIA Portfolio team and contributed to a collaborative humanoid robotic arm project.</p>
+              <div class="project-callout"><strong>My contribution</strong><span>Mechanical design and development, with a focus on the clavicle and shoulder regions.</span></div>
+              <h4>Mechanical interface prediction</h4>
+              <p class="project-intro">CATIA's AI-based Mechanical Interface Prediction analyzes the selected assembly's visible solid geometry and proposes candidate interfaces between parts. In this forearm study, the candidates help identify joint and mounting relationships to review before building the later tolerance scheme.</p>
+              <ol class="prediction-steps">
+                <li><span><strong>Predict</strong>Propose mechanical interfaces between parts from assembly geometry.</span></li>
+                <li><span><strong>Review and validate</strong>Check each candidate relationship against the intended mechanical function.</span></li>
+                <li><span><strong>Prepare tolerancing</strong>Use validated interfaces as a starting point for the tolerance schema and later stack-up analysis.</span></li>
+              </ol>
+              <div class="project-callout"><strong>Engineering review remains essential</strong><span>The prediction helps structure the next step; engineers still define functional datums, tolerance values, and stack-up requirements from design intent.</span></div>
+              <h4>Design work</h4>
+              <ul class="work-list">
+                <li>Built a parametric motor model from interchangeable sections to create actuator configurations for different arm joints.</li>
+                <li>Developed modular alternatives for structural components, including shoulder brackets and motor housings with integrated bearings.</li>
+                <li>Contributed to initial robotic arm assemblies and explored component integration across mechanical configurations.</li>
+              </ul>
+              <p class="tools-label">Methods &amp; software</p>
+              <div class="tool-tags">
+                <span class="tool-tag">CATIA 3DEXPERIENCE</span><span class="tool-tag">Generative Shape Design</span>
+                <span class="tool-tag">Part Design</span><span class="tool-tag">Parametric modeling</span><span class="tool-tag">Modular design</span>
+              </div>
+            </div>
+            <div class="project-media">
+              <div class="arm-gallery" aria-label="Humanoid robot and forearm assembly views">
+                <figure class="arm-figure">
+                  <img src="./assets/ORION-robot-assembly.png" alt="Full humanoid robot assembly shown upright on a white background." loading="lazy" decoding="async">
+                  <figcaption><strong>Humanoid robot</strong><span>Overall assembly view</span></figcaption>
+                </figure>
+                <figure class="arm-figure">
+                  <img src="./assets/ORION-forearm-assembly.png" alt="Detailed humanoid robotic arm assembly from shoulder to hand, showing mechanical structures, actuators, and cable routing." loading="lazy" decoding="async">
+                  <figcaption><strong>Articulated robotic arm</strong><span>Shoulder-to-hand assembly detail</span></figcaption>
+                </figure>
+              </div>
+              
+              <div class="source-note">
+                <strong>Project references</strong>
+                <p>Project context: <a href="https://lnkd.in/p/eYuFHNVj" target="_blank" rel="noreferrer">LinkedIn post ↗</a></p>
+                <p>Feature references: <a href="https://3dswym.3dexperience.3ds.com/post/catia-user-community/mechanical-interfaces-prediction-beta-give-us-your-feedback_aVVf_xEyRVGOGZOpL0hvQA" target="_blank" rel="noreferrer">CATIA overview ↗</a> · <a href="https://help-3dexperience.aesvietnam.com/English/AsdUserMap/mit-t-MIPredictionAssembly.htm" target="_blank" rel="noreferrer">Prediction and validation workflow ↗</a></p>
+              </div>
+            </div>
+          </div>
+    <div class="dialog-return"><button class="button button-primary" type="button" data-close-project>Back to all projects ↑</button></div>
+  </section>
+</dialog>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", function () {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      themeToggle.setAttribute("aria-pressed", nextTheme === "dark" ? "true" : "false");
+      themeToggle.setAttribute("aria-label", nextTheme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      themeToggle.querySelector(".theme-label").textContent = nextTheme === "dark" ? "Light mode" : "Dark mode";
+    });
+  
+    const projectDialogs = [...document.querySelectorAll(".project-dialog")];
+    let activeProjectVideo = null;
+    function startProjectVideo(video) {
+      if (activeProjectVideo && activeProjectVideo !== video) activeProjectVideo.pause();
+      activeProjectVideo = video;
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+    const projectVideoObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const video = entry.target;
+            const dialog = video.closest(".project-dialog");
+            if (entry.isIntersecting && dialog && dialog.open) {
+              startProjectVideo(video);
+            } else if (!entry.isIntersecting && !video.paused) {
+              video.pause();
+              if (activeProjectVideo === video) activeProjectVideo = null;
+            }
+          }
+        }, { threshold: 0.4 })
+      : null;
+    document.querySelectorAll(".project-dialog video[data-autoplay]").forEach((video) => {
+      if (projectVideoObserver) projectVideoObserver.observe(video);
+    });
+    document.querySelectorAll("[data-open-project]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const dialog = document.getElementById(trigger.dataset.openProject);
+        if (!dialog) return;
+        dialog.showModal();
+        trigger.setAttribute("aria-expanded", "true");
+        dialog.scrollTop = 0;
+        document.body.classList.add("project-dialog-open");
+        const leadVideo = dialog.querySelector("[data-lead-video]");
+        if (leadVideo) startProjectVideo(leadVideo);
+      });
+    });
+    projectDialogs.forEach((dialog) => {
+      dialog.querySelectorAll("[data-close-project]").forEach((button) => {
+        button.addEventListener("click", () => dialog.close());
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        const trigger = document.querySelector(`[aria-controls="${dialog.id}"]`);
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+        dialog.querySelectorAll("video").forEach((video) => video.pause());
+        if (activeProjectVideo && dialog.contains(activeProjectVideo)) activeProjectVideo = null;
+        if (!projectDialogs.some((item) => item.open)) document.body.classList.remove("project-dialog-open");
+      });
+    });
+  </script>
+</body>
+</html>
+
